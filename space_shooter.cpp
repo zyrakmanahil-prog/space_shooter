@@ -67,6 +67,8 @@ int highScore = 0;
 int level = 1;
 bool gameOver = false;
 
+bool isPaused = false; // add this line 
+
 const int enemiesPerLevel = 20;
 int totalSpawned = 0;
 
@@ -547,6 +549,10 @@ void drawPanel()
 
     DrawText(TextFormat("Debris: %d/%d", totalSpawned, enemiesPerLevel),
         620, 405, 19, WHITE);
+
+    DrawText("P: Pause / Resume", 620, 465, 18, YELLOW); // add this line
+
+
     DrawText("ESC: Restart", 620, 500, 18, LIGHTGRAY);
 }
 
@@ -590,12 +596,18 @@ int main()
         {
             if (gameOver == false)
             {
+                if (IsKeyPressed(KEY_P))
+                {
+                    isPaused = !isPaused;
+                }
+
                 // ESC restarts the current level without resetting score/lives.
                 if (IsKeyPressed(KEY_ESCAPE))
                 {
+                    isPaused = false;
                     resetLevel();
                 }
-                else
+                else if (isPaused == false)
                 {
                     movePlayer();
 
@@ -614,6 +626,7 @@ int main()
                     }
                 }
             }
+
             else
             {
                 if (IsKeyPressed(KEY_ENTER))
@@ -649,6 +662,15 @@ int main()
                 drawEnemies();
                 drawBullets();
                 drawGameBorder();
+
+               
+
+                if (isPaused == true)
+                {
+                    DrawText("GAME PAUSED", 160, 260, 40, YELLOW);
+                    DrawText("Press P to Resume", 185, 315, 22, WHITE);
+                }
+
             }
             else
             {
